@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tarea Spring Boot - Colores</title>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    
+    <style>
+        /* --- ESTILOS BASE DEL PANEL (No modificar) --- */
+        .panel.with-nav-tabs .panel-heading { padding: 5px 5px 0 5px; }
+        .panel.with-nav-tabs .nav-tabs { border-bottom: none; }
+        .panel.with-nav-tabs .nav-justified { margin-bottom: -1px; }
+
+        /* Estilos Default Base (Gris para el estado inactivo) */
+        .with-nav-tabs.panel-default .nav-tabs > li > a,
+        .with-nav-tabs.panel-default .nav-tabs > li > a:hover,
+        .with-nav-tabs.panel-default .nav-tabs > li > a:focus { color: #777; }
+        
+        .with-nav-tabs.panel-default .nav-tabs > .open > a,
+        .with-nav-tabs.panel-default .nav-tabs > .open > a:hover,
+        .with-nav-tabs.panel-default .nav-tabs > .open > a:focus,
+        .with-nav-tabs.panel-default .nav-tabs > li > a:hover,
+        .with-nav-tabs.panel-default .nav-tabs > li > a:focus {
+            color: #777; background-color: #ddd; border-color: transparent;
+        }
+
+        /* === PERSONALIZACIÓN DE COLORES POR PESTAÑA === */
+
+        /* 1. ESTILO VERDE (Para Inicio) */
+        /* Cuando está activa: Fondo verde, texto blanco */
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-verde.active > a,
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-verde.active > a:hover,
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-verde.active > a:focus {
+            color: #fff;
+            background-color: #5cb85c; /* Bootstrap Success Green */
+            border-color: #5cb85c;
+            border-bottom-color: transparent;
+        }
+        /* Hover cuando no está activa */
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-verde > a:hover { color: #5cb85c; }
+
+
+        /* 2. ESTILO AZUL (Para Información) */
+        /* Cuando está activa: Fondo azul, texto blanco */
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-azul.active > a,
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-azul.active > a:hover,
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-azul.active > a:focus {
+            color: #fff;
+            background-color: #5bc0de; /* Bootstrap Info Blue */
+            border-color: #5bc0de;
+            border-bottom-color: transparent;
+        }
+        /* Hover cuando no está activa */
+        .with-nav-tabs.panel-default .nav-tabs > li.tab-azul > a:hover { color: #5bc0de; }
+
+
+        /* 3. ESTILO NARANJA (Para elementos del Dropdown) */
+        /* Los elementos dentro del dropdown se comportan un poco diferente */
+        .dropdown-menu > li.tab-naranja.active > a,
+        .dropdown-menu > li.tab-naranja.active > a:hover,
+        .dropdown-menu > li.tab-naranja.active > a:focus {
+            color: #fff !important;
+            background-color: #f0ad4e !important; /* Bootstrap Warning Orange */
+             background-image: none;
+        }
+         /* Hover en el menú desplegable */
+        .dropdown-menu > li.tab-naranja > a:hover {
+             background-color: #fcefdc; /* Naranja claro al pasar el mouse */
+             color: #f0ad4e;
+        }
+
+        /* Ajuste para que el dropdown no quede detrás de otros elementos */
+        .dropdown-menu { z-index: 1000; }
+    </style>
+</head>
+<body>
+
+<div class="container" style="margin-top: 50px;">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            
+            <div class="page-header">
+                <h1>Tarea Finalizada: Pestañas de Colores</h1>
+            </div>
+
+            <div class="panel with-nav-tabs panel-default">
+                <div class="panel-heading">
+                    <ul class="nav nav-tabs">
+                        <li class="active tab-verde">
+                            <a href="#tabInicio" data-toggle="tab">Inicio</a>
+                        </li>
+                        
+                        <li class="tab-azul">
+                            <a href="#tabInfo" data-toggle="tab">Información</a>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a href="#" data-toggle="dropdown">
+                                Mis Datos Java <span class="caret"></span>
+                            </a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li th:each="num : ${numeros}" class="tab-naranja">
+                                    <a th:href="@{'#tab-num-' + ${num}}" data-toggle="tab" th:text="'Opción Naranja ' + ${num}"></a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="panel-body">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="tabInicio">
+                            <h4 class="text-success">Pestaña de Inicio (Verde)</h4>
+                            <p>Esta pestaña se activa con color verde.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="tabInfo">
+                            <h4 class="text-info">Pestaña de Información (Azul)</h4>
+                            <p>Esta pestaña se activa con color azul.</p>
+                        </div>
+                        
+                        <div th:each="num : ${numeros}" class="tab-pane fade" th:id="'tab-num-' + ${num}">
+                            <h4 class="text-warning" th:text="'Contenido Naranja - Opción ' + ${num}"></h4>
+                            <p>Este contenido corresponde a una selección del menú naranja.</p>
+                            <div class="alert alert-warning">
+                                Dato cargado desde Java: <strong th:text="${num}"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+
+</body>
+</html>
