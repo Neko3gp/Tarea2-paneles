@@ -11,15 +11,13 @@ public class MainCtrl {
 
     @GetMapping("/tarea")
     public String mostrarTarea(Model model) {
-        // 1. Creamos la lista de números del 1 al 5
         List<Integer> listaNumeros = new ArrayList<>();
-        for (int i = 1; i <= 5; i++) {
+        // CAMBIO AQUÍ: de i <= 5 a i <= 10
+        for (int i = 1; i <= 10; i++) {
             listaNumeros.add(i);
         }
 
-        // 2. IMPORTANTE: El nombre "numeros" debe ser igual en el HTML
         model.addAttribute("numeros", listaNumeros);
-
         return "index";
     }
 }
